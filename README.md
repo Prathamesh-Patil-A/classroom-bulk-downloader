@@ -1,6 +1,6 @@
 <div align="center">
 
-<img width="2048" height="2048" alt="Gemini_Generated_Image_6e1ed7d647f15c3d" src="https://github.com/user-attachments/assets/73f00d59-b23a-48a1-8347-8e67d0d7e924" />
+<img width="120" height="120" alt="Classroom Bulk Downloader logo" src="https://github.com/user-attachments/assets/73f00d59-b23a-48a1-8347-8e67d0d7e924" />
 
 
 # Classroom Bulk Downloader
