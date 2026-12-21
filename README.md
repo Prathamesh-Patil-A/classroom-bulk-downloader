@@ -1,6 +1,7 @@
 <div align="center">
 
-<img src="icons/icon256.png" width="160" alt="Classroom Bulk Downloader logo: an owl in a scarf on a stack of books, holding a download arrow" />
+<img width="2048" height="2048" alt="Gemini_Generated_Image_6e1ed7d647f15c3d" src="https://github.com/user-attachments/assets/73f00d59-b23a-48a1-8347-8e67d0d7e924" />
+
 
 # Classroom Bulk Downloader
 
