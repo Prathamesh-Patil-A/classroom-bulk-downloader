@@ -1,53 +1,84 @@
+<div align="center">
+
+<img src="icons/icon256.png" width="160" alt="Classroom Bulk Downloader logo: an owl in a scarf on a stack of books, holding a download arrow" />
+
 # Classroom Bulk Downloader
 
-> **Stop clicking every single PDF.** One-click batch downloads for Google Classroom assignments—engineered to handle the messy edge cases standard downloaders break on.
+*Every attachment from your Classroom assignment, gathered into a tidy folder, with a cup of something warm.*
 
-![Version](https://img.shields.io/badge/version-1.2.0-blue)
-![Manifest](https://img.shields.io/badge/manifest-v3-success)
-![Privacy](https://img.shields.io/badge/data%20collected-none-brightgreen)
-![Browsers](https://img.shields.io/badge/browsers-Chrome%20%7C%20Edge%20%7C%20Brave%20%7C%20Opera%20%7C%20Firefox-informational)
+![version](https://img.shields.io/badge/version-1.2.0-f7c873?labelColor=6b4423)
+![manifest](https://img.shields.io/badge/Manifest-V3-9bd9a0?labelColor=6b4423)
+![privacy](https://img.shields.io/badge/data%20collected-none-cdebc9?labelColor=6b4423)
+![browsers](https://img.shields.io/badge/Chrome%20%C2%B7%20Edge%20%C2%B7%20Brave%20%C2%B7%20Opera%20%C2%B7%20Firefox%20140%2B-f9e2b8?labelColor=6b4423)
+![license](https://img.shields.io/badge/license-MIT-fff4e3?labelColor=6b4423)
 
----
-
-## Why This Exists
-
-Most Classroom downloaders assume every link is a clean, single-account file download. In reality, university accounts and large lecture decks break that assumption fast. **Classroom Bulk Downloader** is built around the real failure modes:
-
-- **Visible-DOM Accuracy:** Tracks only attachments currently visible on screen (with a lightweight 3s fallback check), preventing hidden leftover links from previous assignments from sneaking into your queue when navigating Classroom without a full reload.
-- **Multi-Account (`authuser`) Awareness:** Designed to stay aligned with the active Google account session instead of silently throwing access errors when you're signed into both personal and university Gmail accounts.
-- **Queue Throttling & Clean Naming:** Handles batch downloads smoothly without choking your browser, applying sanitized filenames—including a dedicated direct-filename fallback for Firefox since it doesn't implement `downloads.onDeterminingFilename`.
-- **Zero-Footprint Privacy:** No analytics, no tracking pixels, no external servers. Everything runs locally inside your browser.
+</div>
 
 ---
 
-## Browser Support
+## Why this exists
 
-| Browser | Status | Source |
-| :--- | :--- | :--- |
-| **Chrome / Brave** | Supported | Chrome Web Store *(or Load Unpacked)* |
-| **Microsoft Edge** | Supported | Edge Add-ons *(uses Chrome package)* |
-| **Opera** | Supported | Opera Add-ons *(uses Chrome package)* |
-| **Firefox (140+)** | Supported | addons.mozilla.org *(dedicated package)* |
+Saving a Classroom assignment used to mean clicking through every attachment, one at a time, and hoping the file names made sense later. This extension does it in one click, puts everything in a folder named after the course and the assignment, and skips the files you already have.
+
+Some of the quirks it works around:
+
+- **Multiple Google accounts.** Drive and Docs links need the right `authuser` index, or they fail with an "access needed" page. The extension keeps the index from the URL you are on.
+- **Leftover links in the page.** Classroom can keep the previous assignment's markup in the DOM. Only links that are actually visible are counted, so you don't re-download last week's worksheet.
+- **Queue throttling.** Downloads run two at a time by default (configurable from 1 to 5), so Drive doesn't throttle you and the browser stays responsive.
+- **Firefox filenames.** Firefox has no `downloads.onDeterminingFilename`, so the extension passes the folder path straight to `downloads.download` there. Same result, different route.
+
+## Features
+
+- One button on assignment pages that have attachments, showing how many are new
+- Folders by course, topic, and assignment, with Windows-safe names
+- Google Docs, Sheets, Slides, and Drawings exported in the format you choose
+- Skips files you have already downloaded, from any assignment
+- Pause, cancel, retry failed, or open view-only files in Drive
+- Optional renaming with a template (off by default, so original names stay)
+- `Instructions.html`, `Links.html`, and `Feedback.txt` saved alongside the files
+- Keyboard shortcut `Alt+Shift+D` and a right-click menu item
+
+## Install
+
+### Chrome, Edge, Brave, Opera
+
+Build the package (see below), or download `classroom-bulk-downloader-chrome-<version>.zip` from the Releases page.
+
+1. Unzip the package into a folder you'll keep.
+2. Open `chrome://extensions` (`edge://extensions`, `brave://extensions`, or `opera://extensions`).
+3. Turn on **Developer mode**.
+4. Click **Load unpacked** and select the unzipped folder.
+
+### Firefox 140 or later
+
+1. Download `classroom-bulk-downloader-firefox-<version>.zip` and unzip it.
+2. Open `about:debugging#/runtime/this-firefox`.
+3. Click **Load Temporary Add-on** and select `manifest.json` in the unzipped folder.
+
+A temporary add-on stays until Firefox restarts. Once it's listed on addons.mozilla.org, you can install it permanently from there.
+
+## Build from source
+
+```bash
+python3 build.py
+```
+
+This writes three zips to `dist/`: one for Chrome-family browsers, one for Firefox, and a source archive for Firefox review.
+
+## Privacy
+
+The extension collects no data. Settings and download history stay in your browser's local extension storage. It talks only to Classroom and Google Drive/Docs, and only to fetch files you are already viewing. Full details are in [PRIVACY.md](PRIVACY.md).
+
+## Contributing
+
+Issues and pull requests are welcome. Classroom's markup changes from time to time, so if the button stops appearing, please open an issue with the output of the popup's **Copy debug snapshot** button (History tab). It helps a lot.
+
+## License
+
+[MIT](LICENSE) © 2026 Pratham ([@prathamsp1005](https://github.com/prathamsp1005))
 
 ---
 
-## Quick Start (Local Testing)
-
-**Chrome / Edge / Brave / Opera**
-1. Unzip `classroom-bulk-downloader-chrome-1.2.0.zip`.
-2. Navigate to `chrome://extensions/` and toggle **Developer mode** on.
-3. Click **Load unpacked** and select the extracted folder.
-
-**Firefox (140+)**
-1. Navigate to `about:debugging#/runtime/this-firefox`.
-2. Click **Load Temporary Add-on...** and select the `manifest.json` inside the unzipped Firefox package.
-
----
-
-## Privacy Policy
-
-This extension collects **zero user data**. Read the full policy here: [`PRIVACY.md`](./PRIVACY.md).
-
----
-
-Built by **Pratham** (`@prathamsp1005`).
+<div align="center">
+<sub>Made with tea, a little patience, and an owl who reads ahead.</sub>
+</div>
