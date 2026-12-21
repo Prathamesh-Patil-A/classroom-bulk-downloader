@@ -2,16 +2,17 @@
 
 <img width="120" height="120" alt="Classroom Bulk Downloader logo" src="https://github.com/user-attachments/assets/73f00d59-b23a-48a1-8347-8e67d0d7e924" />
 
+<h1>Classroom Bulk Downloader</h1>
 
-# Classroom Bulk Downloader
+<p><em>Every attachment from your Classroom assignment, gathered into a tidy folder, with a cup of something warm.</em></p>
 
-*Every attachment from your Classroom assignment, gathered into a tidy folder, with a cup of something warm.*
-
-![version](https://img.shields.io/badge/version-1.2.0-f7c873?labelColor=6b4423)
-![manifest](https://img.shields.io/badge/Manifest-V3-9bd9a0?labelColor=6b4423)
-![privacy](https://img.shields.io/badge/data%20collected-none-cdebc9?labelColor=6b4423)
-![browsers](https://img.shields.io/badge/Chrome%20%C2%B7%20Edge%20%C2%B7%20Brave%20%C2%B7%20Opera%20%C2%B7%20Firefox%20140%2B-f9e2b8?labelColor=6b4423)
-![license](https://img.shields.io/badge/license-MIT-fff4e3?labelColor=6b4423)
+<p>
+  <img alt="version" src="https://img.shields.io/badge/version-1.2.0-f7c873?labelColor=6b4423" />
+  <img alt="manifest" src="https://img.shields.io/badge/Manifest-V3-9bd9a0?labelColor=6b4423" />
+  <img alt="privacy" src="https://img.shields.io/badge/data%20collected-none-cdebc9?labelColor=6b4423" />
+  <img alt="browsers" src="https://img.shields.io/badge/Chrome%20%C2%B7%20Edge%20%C2%B7%20Brave%20%C2%B7%20Opera%20%C2%B7%20Firefox%20140%2B-f9e2b8?labelColor=6b4423" />
+  <img alt="license" src="https://img.shields.io/badge/license-MIT-fff4e3?labelColor=6b4423" />
+</p>
 
 </div>
 
