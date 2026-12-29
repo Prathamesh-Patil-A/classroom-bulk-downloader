@@ -1,0 +1,21 @@
+body { width: 380px; margin: 0; padding: 12px; font: 14px/1.4 "Nunito", "Trebuchet MS", ui-rounded, system-ui, sans-serif; color: #5A3A22; background: #FFF4E3; }
+h1 { font-size: 18px; margin: 0 0 8px; color: #6B4423; }
+.tabs { display: flex; gap: 4px; margin-bottom: 8px; }
+.tab { flex: 1; font: inherit; font-weight: 800; border: 3px solid #6B4423; background: #FFFBF3; color: #5A3A22; padding: 5px; border-radius: 999px; cursor: pointer; }
+.tab.active { background: #F7C873; box-shadow: 0 3px 0 #6B4423; }
+.panel { display: flex; flex-direction: column; gap: 8px; background: #FFFBF3; border: 3px solid #6B4423; border-radius: 16px; padding: 12px; box-shadow: 0 5px 0 #C98B52; }
+.panel[hidden] { display: none; }
+label { display: flex; flex-direction: column; gap: 4px; font-weight: 600; }
+label.check { flex-direction: row; align-items: center; gap: 8px; }
+input[type="checkbox"] { accent-color: #D9894A; width: 16px; height: 16px; }
+input, select { padding: 5px 8px; font: inherit; border: 2px solid #C98B52; border-radius: 10px; background: #FFFFFF; color: #5A3A22; }
+input:disabled { opacity: .5; }
+.hint { color: #8B6A4A; font-size: 12px; margin: 4px 0 0; }
+.row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-top: 8px; }
+.footer { justify-content: space-between; }
+button { font: inherit; font-weight: 800; padding: 6px 12px; border: 3px solid #6B4423; border-radius: 999px; background: #FFF4E3; color: #5A3A22; box-shadow: 0 3px 0 #6B4423; cursor: pointer; }
+button:active { transform: translateY(2px); box-shadow: 0 1px 0 #6B4423; }
+button.primary { background: #9BD9A0; }
+pre { background: #FFFFFF; border: 2px dashed #D9B98A; padding: 8px; border-radius: 10px; max-height: 160px; overflow: auto; white-space: pre-wrap; font-size: 12px; }
+ul { padding-left: 16px; margin: 0; max-height: 160px; overflow: auto; font-size: 12px; }
+#status { color: #137333; font-weight: 700; }
