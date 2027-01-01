@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Classroom Bulk Downloader</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <h1>Classroom Bulk Downloader</h1>
+  <nav class="tabs">
+    <button class="tab active" data-panel="panel-downloads">Downloads</button>
+    <button class="tab" data-panel="panel-naming">Naming</button>
+    <button class="tab" data-panel="panel-filters">Filters</button>
+    <button class="tab" data-panel="panel-history">History</button>
+  </nav>
+
+  <section id="panel-downloads" class="panel">
+    <label>Google Docs as
+      <select id="fmtDoc"><option>docx</option><option>pdf</option><option>txt</option></select></label>
+    <label>Google Sheets as
+      <select id="fmtSheet"><option>xlsx</option><option>pdf</option><option>csv</option></select></label>
+    <label>Google Slides as
+      <select id="fmtSlide"><option>pptx</option><option>pdf</option></select></label>
+    <label>Parallel downloads (1 to 5)
+      <input id="concurrency" type="number" min="1" max="5"></label>
+    <label>Skip files larger than MB (0 = no limit)
+      <input id="maxMB" type="number" min="0"></label>
+    <label>Root folder name
+      <input id="rootName" type="text"></label>
+    <label class="check"><input id="topicFolder" type="checkbox"> Put files in a topic subfolder</label>
+    <label class="check"><input id="skipDownloaded" type="checkbox"> Skip files I already downloaded</label>
+    <label class="check"><input id="clickSound" type="checkbox"> Click and done sounds</label>
+  </section>
+
+  <section id="panel-naming" class="panel" hidden>
+    <label class="check"><input id="renameFiles" type="checkbox"> Rename files with a template (off keeps original names)</label>
+    <label>Filename template
+      <input id="template" type="text"></label>
+    <p class="hint">Tokens: {Index} {OriginalName} {CourseName} {AssignmentTitle} {Topic} {DueDate}</p>
+    <p>Preview: <code id="preview"></code></p>
+  </section>
+
+  <section id="panel-filters" class="panel" hidden>
+    <p class="hint">Categories for the one-click button</p>
+    <label class="check"><input id="catMaterial" type="checkbox"> Class materials and prompt attachments</label>
+    <label class="check"><input id="catWork" type="checkbox"> Your work and submissions</label>
+    <label class="check"><input id="catFeedback" type="checkbox"> Returned and graded feedback</label>
+    <label class="check"><input id="catInline" type="checkbox"> Links pasted into instructions</label>
+    <p class="hint">Saved alongside the files</p>
+    <label class="check"><input id="artInstructions" type="checkbox"> Instructions.html</label>
+    <label class="check"><input id="artLinks" type="checkbox"> Links.html</label>
+    <label class="check"><input id="artLinksTxt" type="checkbox"> Links.txt</label>
+    <label class="check"><input id="artFeedback" type="checkbox"> Feedback.txt (grades and comments, when shown)</label>
+  </section>
+
+  <section id="panel-history" class="panel" hidden>
+    <div class="row">
+      <button id="debug">Copy debug snapshot</button>
+      <button id="clearHistory">Clear history</button>
+    </div>
+    <pre id="debugOut"></pre>
+    <ul id="history"></ul>
+  </section>
+
+  <div class="row footer">
+    <button id="downloadCurrent">Download current page</button>
+    <button id="save" class="primary">Save settings</button>
+    <span id="status"></span>
+  </div>
+
+  <script src="../utils/naming.js"></script>
+  <script src="../utils/storage.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
